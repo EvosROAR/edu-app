@@ -1,0 +1,31 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "edu-app-ec176",
+          "appId": "1:996036980872:android:72195b6e342fa971cb2f3d",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "edu-app-ec176",
+          "configurations": {
+            "android": "1:996036980872:android:72195b6e342fa971cb2f3d",
+            "ios": "1:996036980872:ios:b950f6c959d09a5ecb2f3d",
+            "macos": "1:996036980872:ios:b950f6c959d09a5ecb2f3d",
+            "web": "1:996036980872:web:8350396b324c7a0ccb2f3d",
+            "windows": "1:996036980872:web:45d8d4195bf62a2ecb2f3d"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "asia-southeast1",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

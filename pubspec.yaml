@@ -1,0 +1,47 @@
+name: edu_app
+description: Cross-platform Courses & Tutorials app with Firebase-backed progress sync.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+  # Firebase
+  firebase_core: ^2.32.0
+  firebase_auth: ^4.20.0
+  cloud_firestore: ^4.17.5
+  firebase_crashlytics: ^3.5.7
+
+  # State management
+  provider: ^6.1.2
+
+  # UI / UX helpers
+  flutter_markdown: ^0.7.3     # renders lesson content authored in Markdown
+  cached_network_image: ^3.3.1
+  percent_indicator: ^4.2.3
+  google_fonts: ^6.2.1
+  simple_icons: 16.23.0   # real brand logos (HTML5, CSS3, React, Flutter, etc.)
+
+  # Utilities
+  intl: ^0.20.2
+  uuid: ^4.4.0
+  shared_preferences: ^2.2.3
+  connectivity_plus: ^6.1.4
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  # assets:
+  #   - assets/images/

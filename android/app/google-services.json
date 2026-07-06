@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "996036980872",
+    "project_id": "edu-app-ec176",
+    "storage_bucket": "edu-app-ec176.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:996036980872:android:72195b6e342fa971cb2f3d",
+        "android_client_info": {
+          "package_name": "com.eduapp.learning"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCChVXlxiDN9wjo2F_MgaMdCaIXRQmuEoQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
