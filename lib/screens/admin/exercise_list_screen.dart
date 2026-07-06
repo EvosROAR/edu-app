@@ -106,7 +106,7 @@ class ExerciseListScreen extends StatelessWidget {
             onPressed: () async {
               await admin.deleteExercise(course.id, lesson.id, ex.id);
               await admin.recountExercises(course.id, lesson.id);
-              Navigator.of(dialogContext).pop();
+              if (dialogContext.mounted) Navigator.of(dialogContext).pop();
             },
             child: Text(l10n.adminDelete),
           ),

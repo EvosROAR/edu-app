@@ -104,7 +104,7 @@ class LessonListScreen extends StatelessWidget {
             onPressed: () async {
               await admin.deleteLesson(course.id, lesson.id);
               await admin.recountLessons(course.id);
-              Navigator.of(dialogContext).pop();
+              if (dialogContext.mounted) Navigator.of(dialogContext).pop();
             },
             child: Text(l10n.adminDelete),
           ),

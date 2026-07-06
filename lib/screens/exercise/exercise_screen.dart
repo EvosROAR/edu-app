@@ -65,8 +65,11 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
     });
 
     final uid = context.read<AuthService>().currentUser!.uid;
+    final progress = context.read<ProgressService>();
+    final streak = context.read<StreakService>();
+    final displayName = context.read<AuthService>().currentUser?.displayName;
     try {
-      await context.read<ProgressService>().recordExerciseResult(
+      await progress.recordExerciseResult(
             uid: uid,
             courseId: widget.course.id,
             lessonId: widget.lesson.id,
@@ -75,10 +78,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
             points: _exercise.points,
             totalLessonsInCourse: widget.totalLessonsInCourse,
           );
-      await context.read<StreakService>().recordActivityToday(
-            uid,
-            displayName: context.read<AuthService>().currentUser?.displayName,
-          );
+      await streak.recordActivityToday(uid, displayName: displayName);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
