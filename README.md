@@ -2,8 +2,36 @@
 
 Cross-platform learning app (Flutter + Firebase) for programming courses with bilingual UI (ID/EN), progress sync, streaks, leaderboard, and an in-app admin CMS.
 
+**Live demo:** https://edu-app-ec176.web.app  
 **Firebase project:** `edu-app-ec176`  
 **Firestore region:** `asia-southeast1`
+
+## Why I built this
+
+Most tutorial apps stop at login + a static list. I wanted a **complete learning loop**: pick a track → unlock courses in order → read lessons → pass auto-graded exercises → see progress, streaks, and achievements sync to the cloud.
+
+The goal was to practice **real product decisions**, not just widgets: sequential unlock that does not re-lock completed courses, bilingual UI *and* bilingual Firestore content, field-level security rules, and an admin CMS to manage tracks without redeploying the app.
+
+## Technical highlights
+
+- **Flutter + Provider** — service layer (`FirestoreService`, `ProgressService`, `AdminService`) keeps screens thin; business logic in pure utils (`course_unlock`, `streak_utils`).
+- **Firebase backend** — Auth, Firestore realtime sync, Crashlytics (mobile). Progress uses merge writes so app and web can share the same `progress/{uid}` documents.
+- **Security-first Firestore rules** — admin promotion console-only; published-course gating; whitelisted fields on user/progress/leaderboard writes.
+- **Bilingual by design** — UI via `AppLocalizations`; content via `LocalizedString { id, en }` in Firestore.
+- **Gamification** — daily streaks, leaderboard, client-side achievements derived from stats (no extra backend).
+- **In-app admin CMS** — tracks, courses, lessons, exercises with bilingual field editors; gated by `admins/{uid}`.
+- **CI** — GitHub Actions runs `flutter analyze` + `flutter test` on every push.
+- **25 automated tests** — unlock logic, streak dates, validators, progress math, exercise grading, widget smoke tests.
+
+## Tech stack
+
+| Layer | Tools |
+|-------|--------|
+| Frontend | Flutter, Provider, Material 3 |
+| Backend | Firebase Auth, Cloud Firestore |
+| i18n | Custom `AppLocalizations` + bilingual Firestore fields |
+| CI | GitHub Actions |
+| Content tools | Node.js seed scripts (`tools/`) |
 
 ## Features
 
@@ -20,6 +48,51 @@ Cross-platform learning app (Flutter + Firebase) for programming courses with bi
 | Login | Home | Courses | Profile |
 |-------|------|---------|---------|
 | ![Login](docs/screenshots/login.png) | ![Home](docs/screenshots/home.png) | ![Courses](docs/screenshots/courses.png) | ![Profile stats & achievements](docs/screenshots/profile-stats.png) |
+
+## Deploy web demo
+
+Flutter web builds to static files. You can host on **Firebase Hosting** (recommended — same Firebase project) or **Vercel / Netlify** (static hosting).
+
+### Option A — Firebase Hosting (recommended)
+
+Uses the same Firebase project as Auth/Firestore. Default URL after deploy:
+
+`https://edu-app-ec176.web.app`
+
+```bash
+flutter pub get
+flutter build web --release
+firebase login
+firebase use edu-app-ec176
+firebase deploy --only hosting
+```
+
+In Firebase Console → **Authentication** → **Settings** → **Authorized domains**, add your custom domain if you use one later.
+
+### Option B — Vercel
+
+Vercel does not include Flutter in the build image by default — **build locally**, then deploy the `build/web` folder:
+
+```bash
+flutter build web --release
+npx vercel build/web --prod
+```
+
+Or connect the GitHub repo in [vercel.com](https://vercel.com) and set:
+
+- **Build command:** `flutter build web --release` (requires a Flutter-enabled build setup)  
+- **Output directory:** `build/web`
+
+`vercel.json` in this repo handles SPA routing (all routes → `index.html`).
+
+### Option C — Netlify
+
+Same idea as Vercel — drag & drop the `build/web` folder at [app.netlify.com/drop](https://app.netlify.com/drop), or connect the repo with output directory `build/web`.
+
+### After deploy
+
+1. Put the live URL in this README (`Live demo:` at the top) and in GitHub **About** → Website.
+2. Test sign-up / sign-in on the live URL (Firebase Auth must allow the hosting domain).
 
 ## Prerequisites
 
