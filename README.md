@@ -15,6 +15,12 @@ Cross-platform learning app (Flutter + Firebase) for programming courses with bi
 - Profile achievements, language toggle, onboarding replay
 - Admin content management (tracks, courses, lessons, exercises) for `admins/{uid}` accounts
 
+## Screenshots
+
+| Login | Home | Courses | Profile |
+|-------|------|---------|---------|
+| ![Login](docs/screenshots/login.png) | ![Home](docs/screenshots/home.png) | ![Courses](docs/screenshots/courses.png) | ![Profile stats & achievements](docs/screenshots/profile-stats.png) |
+
 ## Prerequisites
 
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) 3.3+
